@@ -44,6 +44,7 @@ public class GameManager : MonoBehaviour
     public AudioController audioController;
     public bool characterMoving = false;
     public CharacterInfo characterInfo;
+    public bool minPipeCorner = true, minPipeStraight=true, minPipeThree=true, minPipeFour=true;
     
 
 
@@ -68,7 +69,6 @@ public class GameManager : MonoBehaviour
         pieceButtons.SetActive(false);
         roomPieceButtons.SetActive(false);
         completionImage.enabled = false;
-        completionImageAnimals.enabled = false;
         AudioController audioController = GetComponent<AudioController>();
         startCornerPieces = cornerPieces;
         startStraightPieces = straightPieces;
@@ -82,6 +82,8 @@ public class GameManager : MonoBehaviour
         pieceButtons.SetActive(false);
         roomPieceButtons.SetActive(false);
         BurrowAdd();
+        characterInfo = GameObject.Find("Characters").GetComponent<CharacterInfo>();
+        characterInfo.SpawnAnimals();
     }
 
     void Update()
@@ -127,7 +129,7 @@ public class GameManager : MonoBehaviour
             addedBurrowList.Clear();
             Reset();
         }
-
+        CheckPipes();
         CheckForCompletion();
     
     }
@@ -138,46 +140,31 @@ public class GameManager : MonoBehaviour
         pieceClicked = piece;
         if(piece is 0)
         {
-            if(cornerPieces > 0)
-            {
-                cornerPieces -= 1;
-                cornerText.text = cornerPieces.ToString();
-                PieceFound();
-                
 
-            }
+            cornerPieces -= 1;
+            cornerText.text = cornerPieces.ToString();
+            PieceFound();
    
         }
+
         if(piece is 1)
         {
-            if(straightPieces > 0)
-            {
-                straightPieces -= 1;
-                PieceFound();
-                straightText.text = straightPieces.ToString();
-
-            }
+            straightPieces -= 1;
+            straightText.text = straightPieces.ToString();
+            PieceFound();
   
         }
         if(piece is 2)
         {
-            if(threePieces > 0)
-            {
-                threePieces -= 1;
-                PieceFound();
-                threeText.text = threePieces.ToString();
-
-            }
+            threePieces -= 1;
+            threeText.text = threePieces.ToString();
+            PieceFound();
         }
         if(piece is 3)
         {
-            if(fourPieces > 0)
-            {
-                fourPieces -= 1;
-                PieceFound();
-                fourText.text = fourPieces.ToString();
-
-            }
+            fourPieces -= 1;
+            fourText.text = fourPieces.ToString();
+            PieceFound();
         }
         if(piece is 4)
         {
@@ -224,6 +211,48 @@ public class GameManager : MonoBehaviour
             Debug.Log("no piece");
         }
 
+        CheckPipes();
+
+    }
+
+    public void CheckPipes()
+    {
+        if(cornerPieces >= 0)
+        {
+            minPipeCorner = true;
+            
+        }
+        if(cornerPieces < 0)
+        {
+            minPipeCorner = false;
+        }
+        if(straightPieces >= 0)
+        {
+            minPipeStraight = true;
+            
+        }
+        if(straightPieces < 0)
+        {
+            minPipeStraight = false;
+        }
+        if(threePieces >= 0)
+        {
+            minPipeThree = true;
+            
+        }
+        if(threePieces < 0)
+        {
+            minPipeThree = false;
+        }
+        if(fourPieces >= 0)
+        {
+            minPipeFour = true;
+            
+        }
+        if(fourPieces < 0)
+        {
+            minPipeFour = false;
+        }
     }
 
     private void PieceFound()
@@ -363,7 +392,7 @@ public class GameManager : MonoBehaviour
     {
         
         //checks for the puzzle completion
-        if(AreAllConditionsMet() == true)
+        if(AreAllConditionsMet() == true && CheckAnimalCompletion() == true)
         {
             
             WhenCompletePipes();
@@ -373,16 +402,6 @@ public class GameManager : MonoBehaviour
             
             completionImage.enabled = false;
         }
-
-        if(CheckAnimalCompletion() == true)
-        {
-            
-            WhenCompleteAnimal();
-        }
-        else
-        {
-            completionImageAnimals.enabled = false;
-        }
         if(AnimalRequirementCheck() == true)
         {
             WhenCompleteAnimalRequirement();
@@ -391,6 +410,14 @@ public class GameManager : MonoBehaviour
         {
             completionImageAnimalRequirements.enabled = false;
         }
+        if(CheckMinPipeCompletion() == true && AreAllConditionsMet() == true && CheckAnimalCompletion() == true)
+        {
+            WhenCompletePipeMin();
+        }
+        else
+        {
+            completionImagePipeRequirements.enabled = false;
+        }
     }
 
     public bool CheckAnimalCompletion()
@@ -398,6 +425,42 @@ public class GameManager : MonoBehaviour
 
         return burrowHomes.All(obj => obj != null && obj.transform.Find("AnimalPrefab(Clone)") != null);
 
+    }
+
+    public bool CheckMinPipeCompletion()
+    {
+        if(minPipeCorner == true)
+        {
+            if(minPipeFour == true)
+            {
+                if(minPipeStraight == true)
+                {
+                    if(minPipeThree == true)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    return false;
+                }
+                
+            }
+            else
+            {
+                return false;
+            }
+        }
+        else
+        {
+            return false;
+        }
+        
+        
     }
 
     public bool AreAllConditionsMet()
@@ -451,7 +514,19 @@ public class GameManager : MonoBehaviour
 
         return true; 
     }
-
+    
+    private void WhenCompletePipeMin()
+    {
+        if(completionImagePipeRequirements.enabled == false)
+        {
+            completionImagePipeRequirements.enabled = true;
+            audioController.PlayAudio(4);
+        }
+        else
+        {
+            //Debug.Log("already complete");
+        }
+    }
     private void WhenCompletePipes()
     {
         if(completionImage.enabled == false)
@@ -507,6 +582,8 @@ public class GameManager : MonoBehaviour
         {
             CharacterMovement characterMovement = obj.GetComponent<CharacterMovement>();
             characterMovement.transform.SetParent(characterMovement.originalTransform);
+                
+
         }
     }
 

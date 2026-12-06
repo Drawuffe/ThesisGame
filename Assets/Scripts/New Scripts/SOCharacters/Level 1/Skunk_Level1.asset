@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Skunk_Level1
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSO
   characterName: Skunk
-  wantInfo_1: Neighbors with chipmunk
-  wantInfo_2: Needs a Kitchen
+  wantInfo_1: NEIGHBORS with CHIPMUNK
+  wantInfo_2: Needs a KITCHEN
   wantInfo_3: 
   wantInfo_4: 
-  characterSprite: {fileID: 1215928844, guid: 9bea710218e4a457a810213885d3f42d, type: 3}
+  characterSprite: {fileID: 1676612999, guid: 40fedddda95f7461fab1316a79802dca, type: 3}
   points: 0
-  happyPlacedSprite: {fileID: -449936395, guid: 9bea710218e4a457a810213885d3f42d, type: 3}
-  sadPlacedSprite: {fileID: 594332386, guid: 9bea710218e4a457a810213885d3f42d, type: 3}
+  happyPlacedSprite: {fileID: -1931454544, guid: a468fa960262c42bca56f7896cda47b0, type: 3}
+  sadPlacedSprite: {fileID: 1010288881, guid: 442d34213b649416da720cae88366888, type: 3}
   checkRow: 0
   checkCol: 0
   checkNeigh: 1

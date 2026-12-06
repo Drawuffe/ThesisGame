@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96ab9fc4af882f34cb0a8773bc224647, type: 3}
   m_Name: Four
   m_EditorClassIdentifier: Assembly-CSharp::Blueprints
-  image: {fileID: -1150162030, guid: fc1a34c88f82349ea8955868aeac828c, type: 3}
+  image: {fileID: -1963941970, guid: 5468aa87cdb6b4816b8858869be74144, type: 3}
   itemName: Four
   roomCheck: 0

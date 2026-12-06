@@ -12,6 +12,7 @@ public class CharacterMovement : MonoBehaviour, IDragHandler, IBeginDragHandler,
     public bool characterPlaced = false;
     public Transform originalTransform;
     private AnimalCollision animalCollision;
+    private Vector3 grabOffset;
    
     
 
@@ -39,6 +40,7 @@ public class CharacterMovement : MonoBehaviour, IDragHandler, IBeginDragHandler,
         image.raycastTarget = false;
         rectTransform.SetParent(rectTransform.root);
         rectTransform.SetAsLastSibling();
+        grabOffset = rectTransform.position - (Vector3)eventData.position;
         
 
     }
@@ -47,7 +49,7 @@ public class CharacterMovement : MonoBehaviour, IDragHandler, IBeginDragHandler,
     {
 
         
-        rectTransform.anchoredPosition += eventData.delta;
+        rectTransform.position = (Vector3)eventData.position + grabOffset;
 
     }
     public void OnEndDrag(PointerEventData eventData)
@@ -57,7 +59,16 @@ public class CharacterMovement : MonoBehaviour, IDragHandler, IBeginDragHandler,
         image.raycastTarget = true;
         GameManager.Instance.CheckForCompletion();
         animalCollision = GetComponentInChildren<AnimalCollision>();
-        animalCollision.CheckRequirements();
+        if(animalCollision == null)
+        {
+            AnimalManager animalMan = GetComponent<AnimalManager>();
+            animalMan.ChangeAnimalSprite();
+        }
+        else
+        {
+            animalCollision.CheckRequirements();
+        }
+        
         
     }
 
@@ -68,8 +79,8 @@ public class CharacterMovement : MonoBehaviour, IDragHandler, IBeginDragHandler,
         {
             transform.SetParent(originalTransform);
             GameManager.Instance.CheckForCompletion();
-            AnimalManager animalMan = GetComponent<AnimalManager>();
-            animalMan.SetSpriteDefault();
+            //AnimalManager animalMan = GetComponent<AnimalManager>();
+            //animalMan.SetSpriteDefault();
             
     
         }

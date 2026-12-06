@@ -18,7 +18,7 @@ public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
     private float elapsedTime = 0f;
     private float holdTime = .3f;
     private bool isHolding = false;
-    
+    private Vector3 grabOffset;
 
 
 
@@ -66,7 +66,7 @@ public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
             rectTransform.SetParent(rectTransform.root);
             rectTransform.SetAsLastSibling();
         }
-
+        grabOffset = rectTransform.position - (Vector3)eventData.position;
 
         
     }
@@ -75,8 +75,7 @@ public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
     {
 
         
-        rectTransform.anchoredPosition += eventData.delta;
-
+        rectTransform.position = (Vector3)eventData.position + grabOffset;
         if (canClick)
         {
 
@@ -194,6 +193,7 @@ public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
             }
             
             GameManager.Instance.CheckForCompletion();
+            GameManager.Instance.CheckPipes();
         }
 
         
@@ -229,7 +229,7 @@ public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
 
         // Ensure it snaps perfectly to the final target angle
         transform.rotation = targetRotation; 
-        GameManager.Instance.CheckForCompletion();
+        //GameManager.Instance.CheckForCompletion();
         isRotating = false;
         
     }

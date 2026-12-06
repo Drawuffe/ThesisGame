@@ -90,7 +90,11 @@ public class GridSlots : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         if(transform.childCount == 1 && GameManager.Instance.characterMoving == false)
         {
             //GameObject dropped = eventData.pointerDrag;
-            burrowScript.parentTransform = transform;
+            if (burrowScript!= null)
+            {
+                burrowScript.parentTransform = transform;
+            }
+            
         }
         if(transform.childCount == 2 && GameManager.Instance.characterMoving == true && transform.Find("BurrowHole"))
         {
@@ -102,6 +106,7 @@ public class GridSlots : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
             if(characterScript!=null)
             {
                 characterScript.characterPlaced = false;
+                
             }
             
         }

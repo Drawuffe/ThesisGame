@@ -43,8 +43,10 @@ public class AnimalManager : MonoBehaviour
         }
         
         StartColliders();
+
     }
 
+ 
 
     public void ChangeAnimalSprite()
     {

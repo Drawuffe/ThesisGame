@@ -23,7 +23,7 @@ public class CharacterInfo : MonoBehaviour
     void Start()
     {
         parentTransform = GetComponent<Transform>();
-        SpawnAnimals();
+        
     }
 
     public void SpawnAnimals()

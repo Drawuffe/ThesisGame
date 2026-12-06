@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Bunny2_Level1
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSO
   characterName: Bunny 2
-  wantInfo_1: Same row as Bunny 1
-  wantInfo_2: Next to Pool
+  wantInfo_1: Same ROW as BUNNY 1
+  wantInfo_2: Next to a POOL
   wantInfo_3: 
   wantInfo_4: 
-  characterSprite: {fileID: 1215928844, guid: 9bea710218e4a457a810213885d3f42d, type: 3}
+  characterSprite: {fileID: -2054095310, guid: 40fedddda95f7461fab1316a79802dca, type: 3}
   points: 3
-  happyPlacedSprite: {fileID: -449936395, guid: 9bea710218e4a457a810213885d3f42d, type: 3}
-  sadPlacedSprite: {fileID: 594332386, guid: 9bea710218e4a457a810213885d3f42d, type: 3}
+  happyPlacedSprite: {fileID: 1905074130, guid: a468fa960262c42bca56f7896cda47b0, type: 3}
+  sadPlacedSprite: {fileID: 979672572, guid: 442d34213b649416da720cae88366888, type: 3}
   checkRow: 1
   checkCol: 0
   checkNeigh: 1

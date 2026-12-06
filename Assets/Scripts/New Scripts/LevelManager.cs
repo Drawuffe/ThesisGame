@@ -26,10 +26,10 @@ public class LevelManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
-        poolPieces = 4;
-        kitchenPieces = 4;
-        livingRoomPieces = 4;
-        gardenPieces = 4;
+        poolPieces = 1;
+        kitchenPieces = 1;
+        livingRoomPieces = 0;
+        gardenPieces = 0;
     }
 
     void Start()

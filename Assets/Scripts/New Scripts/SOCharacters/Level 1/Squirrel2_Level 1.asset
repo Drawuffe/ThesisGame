@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Squirrel2_Level 1
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSO
   characterName: Squirrel 2
-  wantInfo_1: Same Col as Squirrel 1
+  wantInfo_1: Same COLUMN as SQUIRREL 1
   wantInfo_2: 
   wantInfo_3: 
   wantInfo_4: 
-  characterSprite: {fileID: 1215928844, guid: 9bea710218e4a457a810213885d3f42d, type: 3}
+  characterSprite: {fileID: -599227042, guid: 40fedddda95f7461fab1316a79802dca, type: 3}
   points: 3
-  happyPlacedSprite: {fileID: -449936395, guid: 9bea710218e4a457a810213885d3f42d, type: 3}
-  sadPlacedSprite: {fileID: 594332386, guid: 9bea710218e4a457a810213885d3f42d, type: 3}
+  happyPlacedSprite: {fileID: -2123264133, guid: a468fa960262c42bca56f7896cda47b0, type: 3}
+  sadPlacedSprite: {fileID: -772726744, guid: 442d34213b649416da720cae88366888, type: 3}
   checkRow: 0
   checkCol: 1
   checkNeigh: 0

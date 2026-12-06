@@ -46,6 +46,7 @@ public class AnimalCollision : MonoBehaviour
         {
             return;
         }
+        
 
         Transform grandparent = transform.parent.parent;
         if(grandparent.name == "Characters")
@@ -60,7 +61,7 @@ public class AnimalCollision : MonoBehaviour
         
         else
         {
-            if(characterStored.wantInfo_1!= "")
+            if(characterStored.wantInfo_1!= "" )
             {
                 if(other.gameObject.GetComponentInParent<RoomAddons>())
                 {
@@ -179,7 +180,7 @@ public class AnimalCollision : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Collider"))
+       if (other.CompareTag("Collider") || other.gameObject == this.gameObject)
         {
             return;
         }

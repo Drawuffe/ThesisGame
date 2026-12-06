@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2434a4443ecf42aaa90843a15d17eb0, type: 3}
+  m_Name: Grandma_Level4
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterSO
+  characterName: Grandma
+  wantInfo_1: 
+  wantInfo_2: Wants a KITCHEN
+  wantInfo_3: 
+  wantInfo_4: 
+  characterSprite: {fileID: -2054095310, guid: 40fedddda95f7461fab1316a79802dca, type: 3}
+  points: 0
+  happyPlacedSprite: {fileID: 1905074130, guid: a468fa960262c42bca56f7896cda47b0, type: 3}
+  sadPlacedSprite: {fileID: 979672572, guid: 442d34213b649416da720cae88366888, type: 3}
+  checkRow: 0
+  checkCol: 0
+  checkNeigh: 1
+  animalCollision: 
+  animalRooms: Kitchen
+  animalRow: 
+  animalCol: 
+  animalSmells: 0
+  animalDoesNotLikeSmells: 0

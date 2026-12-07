@@ -521,6 +521,8 @@ public class GameManager : MonoBehaviour
         {
             completionImagePipeRequirements.enabled = true;
             audioController.PlayAudio(4);
+            StarVFX starEffect = completionImagePipeRequirements.GetComponent<StarVFX>();
+            starEffect.SpawnAndFlyStar();
         }
         else
         {
@@ -533,6 +535,8 @@ public class GameManager : MonoBehaviour
         {
             completionImage.enabled = true;
             audioController.PlayAudio(4);
+            StarVFX starEffect = completionImage.GetComponent<StarVFX>();
+            starEffect.SpawnAndFlyStar();
         }
         else
         {
@@ -547,6 +551,8 @@ public class GameManager : MonoBehaviour
         {
             completionImageAnimals.enabled = true;
             audioController.PlayAudio(4);
+            StarVFX starEffect = completionImageAnimals.GetComponent<StarVFX>();
+            starEffect.SpawnAndFlyStar();
         }
         else
         {
@@ -559,6 +565,8 @@ public class GameManager : MonoBehaviour
         {
             completionImageAnimalRequirements.enabled = true;
             audioController.PlayAudio(4);
+            StarVFX starEffect = completionImageAnimalRequirements.GetComponent<StarVFX>();
+            starEffect.SpawnAndFlyStar();
         }
         else
         {

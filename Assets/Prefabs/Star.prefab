@@ -88,8 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a89d6155d345404eaeab99e35af9ef1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarVFX
-  starPrefab: {fileID: 0}
-  canvasRect: {fileID: 0}
+  starPrefab: {fileID: 7465822596136800811}
   targetSlot: {fileID: 0}
   duration: 0.75
   arcHeight: 150

@@ -14,27 +14,8 @@ public class TunnelCollision : MonoBehaviour
     //checks for colliders collision with one another.
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Column"))
-        {
-            return;
-        }
-        if(other.CompareTag("Row"))
-        {
-            return;
-        }
-        if(other.CompareTag("Neighbor"))
-        {
-            return;
-        }
-        if(other.CompareTag("Room"))
-        {
-            return;
-        }
-        if(other.CompareTag("Untagged"))
-        {
-            return;
-        }
-        if(other.CompareTag("Animal"))
+        
+        if(!other.gameObject.CompareTag("Collider"))
         {
             return;
         }
@@ -50,54 +31,14 @@ public class TunnelCollision : MonoBehaviour
     private void OnTriggerStay(Collider other)
     {
         
-        if (other.CompareTag("Column"))
-        {
-            return;
-        }
-        if(other.CompareTag("Row"))
-        {
-            return;
-        }
-        if(other.CompareTag("Neighbor"))
-        {
-            return;
-        }
-        if(other.CompareTag("Room"))
-        {
-            return;
-        }
-        if(other.CompareTag("Untagged"))
-        {
-            return;
-        }
-        if(other.CompareTag("Animal"))
+        if(!other.gameObject.CompareTag("Collider"))
         {
             return;
         }
     }
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Column"))
-        {
-            return;
-        }
-        if(other.CompareTag("Row"))
-        {
-            return;
-        }
-        if(other.CompareTag("Neighbor"))
-        {
-            return;
-        }
-        if(other.CompareTag("Room"))
-        {
-            return;
-        }
-        if(other.CompareTag("Untagged"))
-        {
-            return;
-        }
-        if(other.CompareTag("Animal"))
+        if(!other.gameObject.CompareTag("Collider"))
         {
             return;
         }

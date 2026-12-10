@@ -197,10 +197,10 @@ MonoBehaviour:
   animalList: []
   roomList: []
   homeColliders: []
-  completionImage: {fileID: 1233045769}
-  completionImageAnimals: {fileID: 0}
-  completionImageAnimalRequirements: {fileID: 1296341344}
-  completionImagePipeRequirements: {fileID: 989398940}
+  starPrefab: {fileID: 0}
+  starCount: 0
+  lastStarCount: 0
+  starContainers: []
   audioController: {fileID: 34971487}
   characterMoving: 0
   characterInfo: {fileID: 0}
@@ -209,6 +209,9 @@ MonoBehaviour:
   minPipeStraight: 1
   minPipeThree: 1
   minPipeFour: 1
+  slot1: {fileID: 4374038259279244990}
+  slot2: {fileID: 4374038259279244989}
+  slot3: {fileID: 4374038259279244988}
 --- !u!4 &34971485
 Transform:
   m_ObjectHideFlags: 0
@@ -4866,17 +4869,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6338129849386649783, guid: 34cefd21b1f314fe9831ff4fba6a595a, type: 3}
   m_PrefabInstance: {fileID: 4374038259279244987}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &989398940 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7269311074202378421, guid: 34cefd21b1f314fe9831ff4fba6a595a, type: 3}
-  m_PrefabInstance: {fileID: 4374038259279244987}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &1004047138
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5946,28 +5938,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1211897701}
   m_CullTransparentMesh: 1
---- !u!114 &1233045769 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5964352086658734683, guid: 34cefd21b1f314fe9831ff4fba6a595a, type: 3}
-  m_PrefabInstance: {fileID: 4374038259279244987}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
---- !u!114 &1296341344 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8282345882453934445, guid: 34cefd21b1f314fe9831ff4fba6a595a, type: 3}
-  m_PrefabInstance: {fileID: 4374038259279244987}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &1323462720
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9877,6 +9847,39 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 34cefd21b1f314fe9831ff4fba6a595a, type: 3}
+--- !u!114 &4374038259279244988 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6156751867668053774, guid: 34cefd21b1f314fe9831ff4fba6a595a, type: 3}
+  m_PrefabInstance: {fileID: 4374038259279244987}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &4374038259279244989 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6039464671344239034, guid: 34cefd21b1f314fe9831ff4fba6a595a, type: 3}
+  m_PrefabInstance: {fileID: 4374038259279244987}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &4374038259279244990 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6413163539470196629, guid: 34cefd21b1f314fe9831ff4fba6a595a, type: 3}
+  m_PrefabInstance: {fileID: 4374038259279244987}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &8375216887407213752
 PrefabInstance:
   m_ObjectHideFlags: 0

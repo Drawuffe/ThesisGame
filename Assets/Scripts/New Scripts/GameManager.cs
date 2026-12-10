@@ -35,15 +35,19 @@ public class GameManager : MonoBehaviour
     public List<GameObject> animalList =  new List<GameObject>();
     public List<GameObject> roomList = new List<GameObject>();
     public List<GameObject> homeColliders = new List<GameObject>();
-    public Image completionImage;
-    public Image completionImageAnimals;
-    public Image completionImageAnimalRequirements;
-    public Image completionImagePipeRequirements;
+    //public Image completionImage;
+    public GameObject starPrefab;
+    public int starCount = 0, lastStarCount = 0;
+    public List<GameObject> starContainers = new List<GameObject>();
     public AudioController audioController;
     public bool characterMoving = false;
     public CharacterInfo characterInfo;
     public RoomAddons roomAddons;
     public bool minPipeCorner = true, minPipeStraight=true, minPipeThree=true, minPipeFour=true;
+    private StarVFX starEffect;
+    private bool animalReqChange = false, pipeMinChange = false, pipeChange = false, animalChange = false;
+    private Image childImage;
+    public Image slot1, slot2, slot3;
     
 
 
@@ -64,7 +68,7 @@ public class GameManager : MonoBehaviour
     {
         pieceButtons.SetActive(false);
 
-        completionImage.enabled = false;
+        //completionImage.enabled = false;
         AudioController audioController = GetComponent<AudioController>();
         startCornerPieces = cornerPieces;
         startStraightPieces = straightPieces;
@@ -75,11 +79,20 @@ public class GameManager : MonoBehaviour
         pieceButtons.SetActive(false);
 
         BurrowAdd();
+        starEffect = GetComponent<StarVFX>();
         characterInfo = GameObject.Find("Characters").GetComponent<CharacterInfo>();
         characterInfo.SpawnAnimals();
         roomAddons = GameObject.Find("RoomContent").GetComponent<RoomAddons>();
         roomAddons.SpawnRooms();
-        CheckForCompletion();
+        
+        animalChange = CheckAnimalCompletion();
+        animalReqChange = AnimalRequirementCheck();
+        pipeMinChange = CheckMinPipeCompletion();
+        pipeChange = AreAllConditionsMet();
+        slot1.enabled = false;
+        slot2.enabled = false;
+        slot3.enabled = false;
+        
     }
 
     void Update()
@@ -119,9 +132,59 @@ public class GameManager : MonoBehaviour
             addedBurrowList.Clear();
             Reset();
         }
+        if(AreAllConditionsMet()==true)
+        {
+            slot1.enabled = true;
+            starEffect = slot2.GetComponent<StarVFX>();
+            if(starEffect! == null)
+            {
+                
+                starEffect.SpawnAndFlyStar();
+            }
+        }
+        else
+        {
+            slot1.enabled = false;
+        }
+        if(CheckAnimalCompletion() == true && AnimalRequirementCheck() == true)
+        {
+            slot2.enabled = true;
+            starEffect = slot2.GetComponent<StarVFX>();
+            if(starEffect! == null)
+            {
+                
+                starEffect.SpawnAndFlyStar();
+            }
+            
+        }
+        else
+        {
+            slot2.enabled = false;
+        }
+        if(CheckMinPipeCompletion() == true)
+        {
+            slot3.enabled = true;
+            starEffect = slot3.GetComponent<StarVFX>();
+            if(starEffect! == null)
+            {
+                
+                starEffect.SpawnAndFlyStar();
+            };
+        }
+        else
+        {
+            slot3.enabled = false;
+        }
+        if(Input.GetKeyDown(KeyCode.Q))
+        {
+            Debug.Log("pipes connected: = " + AreAllConditionsMet());
+            Debug.Log("animals happy: = " + AnimalRequirementCheck());
+            Debug.Log("animals housed: = " + CheckAnimalCompletion());
+            Debug.Log("min pipes used: = " + CheckMinPipeCompletion());
+        }
 
         CheckPipes();
-        CheckForCompletion();
+        //CheckForCompletion();
     
     }
 
@@ -160,6 +223,7 @@ public class GameManager : MonoBehaviour
         
 
         CheckPipes();
+        //CheckForCompletion();
 
     }
 
@@ -267,7 +331,8 @@ public class GameManager : MonoBehaviour
         burrowColliders.Clear();
         CleanList(allColliders);
         audioController.PlayAudio(1);
-        CheckForCompletion();
+        //CheckForCompletion();
+        //CheckForCompletion();
             
         
 
@@ -299,6 +364,7 @@ public class GameManager : MonoBehaviour
         BurrowAdd();
         ReparentAnimals();
         ReparentRooms();
+        //CheckForCompletion();
 
         
     }
@@ -319,33 +385,64 @@ public class GameManager : MonoBehaviour
 
     public void CheckForCompletion()
     {
-        
+        return;
         //checks for the puzzle completion
         if(AreAllConditionsMet() == true && CheckAnimalCompletion() == true)
         {
+            if(pipeChange == false || animalChange == false)
+            {
+                starCount = starCount + 1;
+                StarCheck();
+                pipeChange = AreAllConditionsMet();
+                animalChange = CheckAnimalCompletion();
+            }
+            else
+            {
+                starCount = starCount;
+            }
             
-            WhenCompletePipes();
+            
         }
         else
         {
             
-            completionImage.enabled = false;
+            
         }
         if(AnimalRequirementCheck() == true)
         {
-            WhenCompleteAnimalRequirement();
+            if(animalReqChange == false)
+            {
+                starCount = starCount + 1;
+                StarCheck();
+                animalReqChange = AreAllConditionsMet();
+            }
+            else
+            {
+                starCount = starCount;
+            }
         }
         else
         {
-            completionImageAnimalRequirements.enabled = false;
+            
         }
         if(CheckMinPipeCompletion() == true && AreAllConditionsMet() == true && CheckAnimalCompletion() == true)
         {
-            WhenCompletePipeMin();
+            if(pipeChange == false || animalChange == false || pipeMinChange == false)
+            {
+                starCount = starCount + 1;
+                StarCheck();
+                pipeChange = AreAllConditionsMet();
+                animalChange = CheckAnimalCompletion();
+                pipeMinChange = CheckMinPipeCompletion();
+            }
+            else
+            {
+                starCount = starCount;
+            }
         }
         else
         {
-            completionImagePipeRequirements.enabled = false;
+            
         }
     }
 
@@ -444,65 +541,146 @@ public class GameManager : MonoBehaviour
         return true; 
     }
     
-    private void WhenCompletePipeMin()
-    {
-        if(completionImagePipeRequirements.enabled == false)
-        {
-            completionImagePipeRequirements.enabled = true;
-            audioController.PlayAudio(4);
-            StarVFX starEffect = completionImagePipeRequirements.GetComponent<StarVFX>();
-            starEffect.SpawnAndFlyStar();
-        }
-        else
-        {
-            //Debug.Log("already complete");
-        }
-    }
-    private void WhenCompletePipes()
-    {
-        if(completionImage.enabled == false)
-        {
-            completionImage.enabled = true;
-            audioController.PlayAudio(4);
-            StarVFX starEffect = completionImage.GetComponent<StarVFX>();
-            starEffect.SpawnAndFlyStar();
-        }
-        else
-        {
-            //Debug.Log("already complete");
-        }
-       
-    }
 
-    private void WhenCompleteAnimal()
+    private void StarCheck()
     {
-        if(completionImageAnimals.enabled == false)
+        return;
+        if (starCount == lastStarCount)
         {
-            completionImageAnimals.enabled = true;
-            audioController.PlayAudio(4);
-            StarVFX starEffect = completionImageAnimals.GetComponent<StarVFX>();
-            starEffect.SpawnAndFlyStar();
+            Debug.Log("nothing to change");
         }
         else
         {
-            //Debug.Log("already complete");
-        }
-    }
-    private void WhenCompleteAnimalRequirement()
-    {
-        if(completionImageAnimalRequirements.enabled == false)
-        {
-            completionImageAnimalRequirements.enabled = true;
-            audioController.PlayAudio(4);
-            StarVFX starEffect = completionImageAnimalRequirements.GetComponent<StarVFX>();
-            starEffect.SpawnAndFlyStar();
-        }
-        else
-        {
-            //Debug.Log("already complete");
-        }
-    }
+            if (starCount == 0)
+            {
+                foreach (GameObject obj in starContainers)
+                {
+                    if (obj == null) continue;
 
+                    childImage = obj.GetComponentInChildren<Image>();
+                    if (childImage != null)
+                    {
+                        childImage.enabled = false;
+                    }
+                }
+                lastStarCount = 0;
+                
+            }
+            if (starCount == 1)
+            {
+                if (starContainers != null && starContainers.Count > 0)
+                {
+                    if (starContainers[0] != null && starContainers[0].transform.childCount == 0)
+                    {
+                        childImage = starContainers[0].GetComponentInChildren<Image>();
+                        if (childImage != null)
+                        {
+                            childImage.enabled = true;
+                            audioController.PlayAudio(4);
+                            starEffect.SpawnAndFlyStar();
+                            StartCoroutine(WaitAndDoSomething());
+                        }
+                        
+                    }
+                }
+                for (int i = 1; i < starContainers.Count; i++)
+                {
+                    if (starContainers[i] != null)
+                    {
+                        if (childImage != null)
+                        {
+                            childImage.enabled  = false;
+                        }
+                        
+                    }
+                }
+                lastStarCount = 1;
+            }
+            if(starCount == 2)
+            {
+                if (starContainers != null && starContainers.Count > 0)
+                {
+                    if (starContainers[0] != null && starContainers[0].transform.childCount == 0)
+                    {
+                        childImage = starContainers[0].GetComponentInChildren<Image>();
+                        if (childImage != null)
+                        {
+                            childImage.enabled = true;
+                            audioController.PlayAudio(4);
+                            starEffect.SpawnAndFlyStar();
+                            StartCoroutine(WaitAndDoSomething());
+                        }
+                    }
+                    if (starContainers[1] != null && starContainers[1].transform.childCount == 0)
+                    {
+                        childImage = starContainers[1].GetComponentInChildren<Image>();
+                        if (childImage != null)
+                        {
+                            childImage.enabled = true;
+                            audioController.PlayAudio(4);
+                            starEffect.SpawnAndFlyStar();
+                            StartCoroutine(WaitAndDoSomething());
+                        }
+                    }
+                }
+                for (int i = 2; i < starContainers.Count; i++)
+                {
+                    if (starContainers[i] != null)
+                    {
+                        childImage = starContainers[i].GetComponentInChildren<Image>();
+                        if (childImage != null)
+                        {
+                            childImage.enabled  = false;
+                            
+                        }
+                    }
+                }
+                lastStarCount = 2;
+            }
+            if(starCount == 3)
+            {
+                if (starContainers != null && starContainers.Count > 0)
+                {
+                    if (starContainers[0] != null && starContainers[0].transform.childCount == 0)
+                    {
+                        childImage = starContainers[0].GetComponentInChildren<Image>();
+                        if (childImage != null)
+                        {
+                            childImage.enabled = true;
+                            audioController.PlayAudio(4);
+                            starEffect.SpawnAndFlyStar();
+                            StartCoroutine(WaitAndDoSomething());
+                        }
+                    }
+                    if (starContainers[1] != null && starContainers[1].transform.childCount == 0)
+                    {
+                        childImage = starContainers[1].GetComponentInChildren<Image>();
+                        if (childImage != null)
+                        {
+                            childImage.enabled = true;
+                            audioController.PlayAudio(4);
+                            starEffect.SpawnAndFlyStar();
+                            StartCoroutine(WaitAndDoSomething());
+                        }
+                    }
+                    if (starContainers[2] != null && starContainers[2].transform.childCount == 0)
+                    {
+                        childImage = starContainers[2].GetComponentInChildren<Image>();
+                        if (childImage != null)
+                        {
+                            childImage.enabled = true;
+                            audioController.PlayAudio(4);
+                            starEffect.SpawnAndFlyStar();
+                            StartCoroutine(WaitAndDoSomething());
+                        }
+                    }
+                }
+                lastStarCount = 3;
+            }
+        
+        }
+        
+    }
 
 
     private void BurrowAdd()
@@ -515,7 +693,7 @@ public class GameManager : MonoBehaviour
         {
             allColliders.Add(go);
         }
-        CheckForCompletion();
+        //CheckForCompletion();
     }
 
     private void ReparentAnimals()
@@ -537,6 +715,17 @@ public class GameManager : MonoBehaviour
             obj.transform.SetParent(roomMovement.originalTransform);
    
         }
+    }
+
+    IEnumerator WaitAndDoSomething()
+    {
+        Debug.Log("Action started");
+
+        // Pause execution for 0.25 seconds (note the 'f' for float)
+        yield return new WaitForSeconds(0.25f);
+
+        // Code here runs after the 0.25-second delay
+        Debug.Log("0.25 seconds have passed!");
     }
 
     

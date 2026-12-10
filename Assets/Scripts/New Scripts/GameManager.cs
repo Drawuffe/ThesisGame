@@ -14,29 +14,27 @@ public class GameManager : MonoBehaviour
     public int straightPieces = 0;
     public int threePieces = 0;
     public int fourPieces = 0;
-    public TextMeshProUGUI cornerText, straightText, threeText, fourText, poolText, kitchenText, livingRoomText, gardenText;
+    public TextMeshProUGUI cornerText, straightText, threeText, fourText;
     private int startCornerPieces, startStraightPieces, startThreePieces, startFourPieces;
-    public int startPool = 0, startKitchen=0, startLivingRoom=0, startGarden=0;
     public Blueprints[] blueprints;
     public int pieceClicked = 0;
     private string selectedName;
     private Sprite selectedSprite;
-    private bool selectedRoom;
-    public GameObject burrowPrefab, roomPrefab;
+    public GameObject burrowPrefab;
     public Transform parentTransform;
     public GameObject newChild;
     private Vector3 worldPosition;
     private GameObject currentInstance;
     public Transform instantiateParent;
     public GameObject pieceButtons;
-    public GameObject roomPieceButtons;
     public List<GameObject> addedBurrowList = new List<GameObject>();
-    public List<GameObject> addedRoomList = new List<GameObject>();
     public List<GameObject> burrowColliders = new List<GameObject>();
     public List<GameObject> allColliders =  new List<GameObject>();
     public List<GameObject> burrowHoles =  new List<GameObject>();
     public List<GameObject> burrowHomes =  new List<GameObject>();
     public List<GameObject> animalList =  new List<GameObject>();
+    public List<GameObject> roomList = new List<GameObject>();
+    public List<GameObject> homeColliders = new List<GameObject>();
     public Image completionImage;
     public Image completionImageAnimals;
     public Image completionImageAnimalRequirements;
@@ -44,6 +42,7 @@ public class GameManager : MonoBehaviour
     public AudioController audioController;
     public bool characterMoving = false;
     public CharacterInfo characterInfo;
+    public RoomAddons roomAddons;
     public bool minPipeCorner = true, minPipeStraight=true, minPipeThree=true, minPipeFour=true;
     
 
@@ -59,31 +58,28 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
 
-        
-        
-        
-  
     }
+
     void Start()
     {
         pieceButtons.SetActive(false);
-        roomPieceButtons.SetActive(false);
+
         completionImage.enabled = false;
         AudioController audioController = GetComponent<AudioController>();
         startCornerPieces = cornerPieces;
         startStraightPieces = straightPieces;
         startThreePieces = threePieces;
         startFourPieces = fourPieces;
-        startPool = LevelManager.Instance.poolPieces;
-        startKitchen = LevelManager.Instance.kitchenPieces;
-        startLivingRoom = LevelManager.Instance.livingRoomPieces;
-        startGarden = LevelManager.Instance.gardenPieces;
+
         UpdateBurrowButton();
         pieceButtons.SetActive(false);
-        roomPieceButtons.SetActive(false);
+
         BurrowAdd();
         characterInfo = GameObject.Find("Characters").GetComponent<CharacterInfo>();
         characterInfo.SpawnAnimals();
+        roomAddons = GameObject.Find("RoomContent").GetComponent<RoomAddons>();
+        roomAddons.SpawnRooms();
+        CheckForCompletion();
     }
 
     void Update()
@@ -118,17 +114,12 @@ public class GameManager : MonoBehaviour
                     Destroy(obj);
                 }
             }
-            foreach (GameObject obj in addedRoomList)
-            {
-                if (obj != null)
-                {
-                    Destroy(obj);
-                }
-            }
+
             
             addedBurrowList.Clear();
             Reset();
         }
+
         CheckPipes();
         CheckForCompletion();
     
@@ -166,50 +157,7 @@ public class GameManager : MonoBehaviour
             fourText.text = fourPieces.ToString();
             PieceFound();
         }
-        if(piece is 4)
-        {
-            if(startPool > 0)
-            {
-                startPool -= 1;
-                poolText.text = startPool.ToString();
-                PieceFound();
         
-                
-            }
-        }
-        if(piece is 5)
-        {
-            if(startKitchen > 0)
-            {
-                startKitchen -= 1;
-                kitchenText. text = startKitchen.ToString();
-                PieceFound();
-        
-            }
-        }
-        if(piece is 6)
-        {
-            if(startLivingRoom > 0)
-            {
-                startLivingRoom -= 1;
-                livingRoomText.text = startLivingRoom.ToString();
-                PieceFound();
-        
-            }
-        }
-        if(piece is 7)
-        {
-            if(startGarden > 0)
-            {
-                startGarden -= 1;
-                gardenText.text = startGarden.ToString();
-                PieceFound();
-            }
-        }
-        else
-        {
-            Debug.Log("no piece");
-        }
 
         CheckPipes();
 
@@ -263,84 +211,71 @@ public class GameManager : MonoBehaviour
 
         selectedName = selectedBurrow.name;
         selectedSprite = selectedBurrow.image;
-        selectedRoom = selectedBurrow.roomCheck;
         //add bool to check if its a room or a path
-        StartPlacing(selectedName, selectedSprite, selectedRoom);
+        StartPlacing(selectedName, selectedSprite);
     }
 
 
-    public void StartPlacing(string burrowName, Sprite burrowImage, bool isRoom)
+    public void StartPlacing(string burrowName, Sprite burrowImage)
     {
-        if(isRoom == false)
-        {
-            
-            //instantiates the objects depending on what the index was.
-            currentInstance = Instantiate(burrowPrefab,instantiateParent);
-            addedBurrowList.Add(currentInstance);
-            int index = addedBurrowList.IndexOf(currentInstance);
-            Image image = currentInstance.GetComponent<Image>();
-            image.sprite = burrowImage;
+       
         
-            if(burrowName == "Corner")
-            {
-                Transform childTransform = currentInstance.transform.GetChild(1); 
-                Destroy(childTransform.gameObject);
-                
-                childTransform = currentInstance.transform.GetChild(2);
-                Destroy(childTransform.gameObject);
-                
-            }
-            if(burrowName == "Straight")
-            {
-                Transform childTransform = currentInstance.transform.GetChild(0); 
-                Destroy(childTransform.gameObject);
-                childTransform= currentInstance.transform.GetChild(2);
-                Destroy(childTransform.gameObject);
-                
-            }
-            if(burrowName == "Three")
-            {
-                Transform childTransform = currentInstance.transform.GetChild(0); 
-                Destroy(childTransform.gameObject);
-                
-            }
             
-            if (currentInstance != null)
-            {
-                foreach (Transform childTransform in currentInstance.transform)
-                {
-                    burrowColliders.Add(childTransform.gameObject);
-                }
-            }
-            BurrowInfo burrowInfo = currentInstance.GetComponent<BurrowInfo>();
-            burrowInfo.AssignColliders(burrowColliders);
-            burrowInfo.StoreInfo(burrowName, burrowImage, index);
-            pieceButtons.SetActive(false);
-            allColliders.AddRange(burrowColliders);
-            burrowColliders.Clear();
-            CleanList(allColliders);
-            audioController.PlayAudio(1);
-            CheckForCompletion();
-            
-        }
-        else
+        //instantiates the objects depending on what the index was.
+        currentInstance = Instantiate(burrowPrefab,instantiateParent);
+        addedBurrowList.Add(currentInstance);
+        int index = addedBurrowList.IndexOf(currentInstance);
+        Image image = currentInstance.GetComponent<Image>();
+        image.sprite = burrowImage;
+    
+        if(burrowName == "Corner")
         {
+            Transform childTransform = currentInstance.transform.GetChild(1); 
+            Destroy(childTransform.gameObject);
             
-            currentInstance = Instantiate(roomPrefab,instantiateParent);
-            addedBurrowList.Add(currentInstance);
-            Image image = currentInstance.GetComponent<Image>();
-            image.sprite = burrowImage;
-            addedRoomList.Add(currentInstance);
-            RoomAddons roomAddons = currentInstance.GetComponent<RoomAddons>();
-            roomAddons.StoreInfo(burrowName, burrowImage);
-            roomPieceButtons.SetActive(false);
-            audioController.PlayAudio(1);
-            CheckForCompletion();
-            
+            childTransform = currentInstance.transform.GetChild(2);
+            Destroy(childTransform.gameObject);
             
         }
+        if(burrowName == "Straight")
+        {
+            Transform childTransform = currentInstance.transform.GetChild(0); 
+            Destroy(childTransform.gameObject);
+            childTransform= currentInstance.transform.GetChild(2);
+            Destroy(childTransform.gameObject);
+            
+        }
+        if(burrowName == "Three")
+        {
+            Transform childTransform = currentInstance.transform.GetChild(0); 
+            Destroy(childTransform.gameObject);
+            
+        }
+        
+        if (currentInstance != null)
+        {
+            foreach (Transform childTransform in currentInstance.transform)
+            {
+                burrowColliders.Add(childTransform.gameObject);
+            }
+        }
+        BurrowInfo burrowInfo = currentInstance.GetComponent<BurrowInfo>();
+        burrowInfo.AssignColliders(burrowColliders);
+        burrowInfo.StoreInfo(burrowName, burrowImage, index);
+        pieceButtons.SetActive(false);
+        allColliders.AddRange(burrowColliders);
+        burrowColliders.Clear();
+        CleanList(allColliders);
+        audioController.PlayAudio(1);
+        CheckForCompletion();
+            
+        
+
 
     }
+
+
+    
 
     public void UpdateBurrowButton()
     {
@@ -349,10 +284,7 @@ public class GameManager : MonoBehaviour
         straightText.text = straightPieces.ToString();
         threeText.text = threePieces.ToString();
         fourText.text = fourPieces.ToString();
-        poolText.text = startPool.ToString();
-        kitchenText. text = startKitchen.ToString();
-        livingRoomText.text = startLivingRoom.ToString();
-        gardenText.text = startGarden.ToString();
+
     }
 
     public void Reset()
@@ -362,14 +294,11 @@ public class GameManager : MonoBehaviour
         straightPieces = startStraightPieces;
         threePieces = startThreePieces;
         fourPieces = startFourPieces;
-        startPool = LevelManager.Instance.poolPieces;
-        startKitchen = LevelManager.Instance.kitchenPieces;
-        startLivingRoom = LevelManager.Instance.livingRoomPieces;
-        startGarden = LevelManager.Instance.gardenPieces;
         UpdateBurrowButton();
         allColliders.Clear();
         BurrowAdd();
         ReparentAnimals();
+        ReparentRooms();
 
         
     }
@@ -482,7 +411,7 @@ public class GameManager : MonoBehaviour
             else
             {
                 
-                return false; 
+                continue; 
             }
         }
 
@@ -582,6 +511,11 @@ public class GameManager : MonoBehaviour
         {
             allColliders.Add(go);
         }
+        foreach(GameObject go in homeColliders)
+        {
+            allColliders.Add(go);
+        }
+        CheckForCompletion();
     }
 
     private void ReparentAnimals()
@@ -592,6 +526,16 @@ public class GameManager : MonoBehaviour
             characterMovement.transform.SetParent(characterMovement.originalTransform);
                 
 
+        }
+    }
+
+    private void ReparentRooms()
+    {
+        foreach(GameObject obj in roomList)
+        {
+            RoomMovement roomMovement = obj.GetComponent<RoomMovement>();
+            obj.transform.SetParent(roomMovement.originalTransform);
+   
         }
     }
 

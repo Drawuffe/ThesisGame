@@ -117,6 +117,7 @@ public class AnimalManager : MonoBehaviour
         }
 
         GameManager.Instance.animalList.Add(this.gameObject);
+        GameManager.Instance.CheckForCompletion();
         
     }
 

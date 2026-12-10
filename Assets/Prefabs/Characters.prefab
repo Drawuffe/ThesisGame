@@ -97,8 +97,8 @@ MonoBehaviour:
   m_ChildAlignment: 4
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 50, y: 50}
-  m_Spacing: {x: 5, y: 0}
+  m_CellSize: {x: 100, y: 100}
+  m_Spacing: {x: -30, y: 0}
   m_Constraint: 0
   m_ConstraintCount: 2
 --- !u!114 &6162451870664758506
@@ -113,7 +113,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b783d56136f6459394f3fa26189e31a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterInfo
-  characters: []
-  animalPrefab: {fileID: 0}
+  characters:
+  - {fileID: 11400000, guid: e9f53d7ccfb2b46c0896bf296b14c0e9, type: 2}
+  - {fileID: 11400000, guid: d538be15a95614a57a917f5fdb1877f9, type: 2}
+  animalPrefab: {fileID: 2504611475000529447, guid: a66e193b531f34f83b23580ab34304f8, type: 3}
   selectedName: 
   selectedCollisionName: 

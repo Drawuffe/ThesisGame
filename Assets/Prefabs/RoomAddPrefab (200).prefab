@@ -136,8 +136,8 @@ GameObject:
   - component: {fileID: 6245325173810466278}
   - component: {fileID: 4062346377673580672}
   - component: {fileID: 6027746257328231655}
-  - component: {fileID: -7459242124082323710}
   - component: {fileID: -8790621728867389142}
+  - component: {fileID: -1504946162604246101}
   m_Layer: 3
   m_Name: RoomAddPrefab (200)
   m_TagString: Room
@@ -203,19 +203,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &-7459242124082323710
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2504611475000529447}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f180d147c27dd495fafe5bf88708d4db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomAddons
-  roomName: 
 --- !u!114 &-8790621728867389142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228,3 +215,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e22e50ac9d6f4b6e8d043dfa675e393, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomMovement
+  rectTransform: {fileID: 0}
+  parentTransform: {fileID: 0}
+  originalTransform: {fileID: 0}
+  canClick: 0
+  image: {fileID: 0}
+--- !u!114 &-1504946162604246101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2504611475000529447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c750fd40ab49a4827a537fea11cf4a91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoredRoomInfo
+  storedName: 
+  storedNameAnimals: 
+  storedSprite: {fileID: 0}
+  roomIndex: 0
+  colliders: []

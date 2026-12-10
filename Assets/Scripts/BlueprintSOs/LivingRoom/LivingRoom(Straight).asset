@@ -10,8 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 96ab9fc4af882f34cb0a8773bc224647, type: 3}
-  m_Name: Kitchen
+  m_Name: LivingRoom(Straight)
   m_EditorClassIdentifier: Assembly-CSharp::Blueprints
-  image: {fileID: 849530407, guid: 3e2b0acfe8f514657832d116736aa56b, type: 3}
-  itemName: Kitchen
+  image: {fileID: -7389360, guid: 57387b61ddc174415aaab1fb511f6088, type: 3}
+  itemName: Straight
+  itemNameAnimals: LivingRoom
   roomCheck: 1
+  targetTag: Room

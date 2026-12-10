@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSO
   characterName: Dad
   wantInfo_1: 
-  wantInfo_2: Wants a POOL
+  wantInfo_2: Wants a GARDEN
   wantInfo_3: 
   wantInfo_4: 
   characterSprite: {fileID: -2054095310, guid: 40fedddda95f7461fab1316a79802dca, type: 3}
@@ -25,7 +25,7 @@ MonoBehaviour:
   checkCol: 1
   checkNeigh: 1
   animalCollision: Son
-  animalRooms: Pool
+  animalRooms: Garden
   animalRow: 
   animalCol: 
   animalSmells: 0

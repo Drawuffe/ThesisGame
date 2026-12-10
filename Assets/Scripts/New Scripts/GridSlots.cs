@@ -13,6 +13,7 @@ public class GridSlots : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     [SerializeField] private Color invalidColor = new Color(1, 0, 0, 0.3f); // Red
     public bool hasChild;
     private BurrowMovement burrowScript;
+    private RoomMovement roomScript;
     private CharacterMovement characterScript;
 
    
@@ -46,17 +47,39 @@ public class GridSlots : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
             highlightOverlay.gameObject.SetActive(false);
         }
 
-
-        
         // Check if the user is currently dragging an item
         if (eventData.pointerDrag != null)
         {
             burrowScript  = eventData.pointerDrag.GetComponent<BurrowMovement>();
             characterScript = eventData.pointerDrag.GetComponent<CharacterMovement>();
-            
+            roomScript = eventData.pointerDrag.GetComponent<RoomMovement>();
+            Debug.Log(roomScript);
+            Debug.Log("reading collision");
             if (burrowScript != null)
             {
 
+                // Ask your inventory logic if this specific item can fit here
+                if (transform.childCount == 1)
+                {
+                    highlightOverlay.gameObject.SetActive(true);
+                    highlightOverlay.color = validColor;
+                }
+            
+                if(transform.childCount == 2)
+                {
+                    highlightOverlay.gameObject.SetActive(false);
+                    highlightOverlay.color = validColor;
+    
+                }
+                else
+                {
+                    highlightOverlay.gameObject.SetActive(true);
+                    highlightOverlay.color = invalidColor;
+                }
+            }
+            if (roomScript != null)
+            {
+                Debug.Log("Reading the room collision");
                 // Ask your inventory logic if this specific item can fit here
                 if (transform.childCount == 1)
                 {
@@ -93,6 +116,17 @@ public class GridSlots : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
             if (burrowScript!= null)
             {
                 burrowScript.parentTransform = transform;
+                GameManager.Instance.CheckForCompletion();
+            }
+            if (roomScript!= null)
+            {
+                roomScript.parentTransform = transform;
+                GameManager.Instance.pieceButtons.SetActive(false);
+                GameManager.Instance.allColliders.AddRange(GameManager.Instance.burrowColliders);
+                GameManager.Instance.burrowColliders.Clear();
+                GameManager.Instance.CleanList(GameManager.Instance.allColliders);
+                GameManager.Instance.audioController.PlayAudio(1);
+                GameManager.Instance.CheckForCompletion();
             }
             
         }
@@ -137,7 +171,6 @@ public class GridSlots : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         if(transform.childCount == 1)
         {
             GameManager.Instance.pieceButtons.SetActive(true);
-            GameManager.Instance.roomPieceButtons.SetActive(false);
             GameManager.Instance.pieceButtons.transform.position = transform.position;
 
         }

@@ -47,7 +47,10 @@ public class AnimalCollision : MonoBehaviour
             return;
         }
         
-
+        if(other == null)
+        {
+            return;
+        }
         Transform grandparent = transform.parent.parent;
         if(grandparent.name == "Characters")
         {
@@ -63,7 +66,7 @@ public class AnimalCollision : MonoBehaviour
         {
             if(characterStored.wantInfo_1!= "" )
             {
-                if(other.gameObject.GetComponentInParent<RoomAddons>())
+                if(other.gameObject.GetComponentInParent<StoredRoomInfo>())
                 {
                     
                 }
@@ -94,7 +97,7 @@ public class AnimalCollision : MonoBehaviour
                 if(other.transform.parent.CompareTag("Room"))
                 {
                     
-                    if(gameObject.GetComponentInParent<CharacterStored>().animalRooms == "Pool" && other.GetComponentInParent<RoomAddons>().roomName == "Pool")
+                    if(gameObject.GetComponentInParent<CharacterStored>().animalRooms == "Pool" && other.GetComponentInParent<StoredRoomInfo>().storedNameAnimals_ == "Pool")
                     {
                         
                             
@@ -104,7 +107,7 @@ public class AnimalCollision : MonoBehaviour
                         
 
                     }
-                    if(gameObject.GetComponentInParent<CharacterStored>().animalRooms == "Kitchen" && other.GetComponentInParent<RoomAddons>().roomName == "Kitchen")
+                    if(gameObject.GetComponentInParent<CharacterStored>().animalRooms == "Kitchen" && other.GetComponentInParent<StoredRoomInfo>().storedNameAnimals_ == "Kitchen")
                     {
                         
                             
@@ -113,7 +116,7 @@ public class AnimalCollision : MonoBehaviour
                         _occupants.Add(other);
                         
                     }
-                    if(gameObject.GetComponentInParent<CharacterStored>().animalRooms == "LivingRoom" && other.GetComponentInParent<RoomAddons>().roomName == "LivingRoom")
+                    if(gameObject.GetComponentInParent<CharacterStored>().animalRooms == "LivingRoom" && other.GetComponentInParent<StoredRoomInfo>().storedNameAnimals_ == "LivingRoom")
                     {
 
                         animalRoom = true;
@@ -121,7 +124,7 @@ public class AnimalCollision : MonoBehaviour
                         _occupants.Add(other);
    
                     }
-                    if(gameObject.GetComponentInParent<CharacterStored>().animalRooms == "Garden" && other.GetComponentInParent<RoomAddons>().roomName == "Garden")
+                    if(gameObject.GetComponentInParent<CharacterStored>().animalRooms == "Garden" && other.GetComponentInParent<StoredRoomInfo>().storedNameAnimals_ == "Garden")
                     {
 
                         animalRoom = true;

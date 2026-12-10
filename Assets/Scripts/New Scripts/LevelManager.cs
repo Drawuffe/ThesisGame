@@ -28,8 +28,8 @@ public class LevelManager : MonoBehaviour
 
         poolPieces = 1;
         kitchenPieces = 1;
-        livingRoomPieces = 0;
-        gardenPieces = 0;
+        livingRoomPieces = 1;
+        gardenPieces = 1;
     }
 
     void Start()

@@ -10,8 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 96ab9fc4af882f34cb0a8773bc224647, type: 3}
-  m_Name: LivingRoom
+  m_Name: Pool(Three)
   m_EditorClassIdentifier: Assembly-CSharp::Blueprints
-  image: {fileID: 879346640, guid: 3e2b0acfe8f514657832d116736aa56b, type: 3}
-  itemName: LivingRoom
+  image: {fileID: 1820937113, guid: be8b291bba9084b008df4316c427592d, type: 3}
+  itemName: Three
+  itemNameAnimals: Pool
   roomCheck: 1
+  targetTag: Room

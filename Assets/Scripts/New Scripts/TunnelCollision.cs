@@ -7,7 +7,10 @@ public class TunnelCollision : MonoBehaviour
 {
     public bool colliding = false;
     
-
+    public void SetBoolTrue()
+    {
+        colliding = true;
+    }
     //checks for colliders collision with one another.
     private void OnTriggerEnter(Collider other)
     {
@@ -27,12 +30,17 @@ public class TunnelCollision : MonoBehaviour
         {
             return;
         }
+        if(other.CompareTag("Untagged"))
+        {
+            return;
+        }
         if(other.CompareTag("Animal"))
         {
             return;
         }
         if (other.gameObject.CompareTag("Collider"))
         {
+            
             colliding = true;
             //Debug.Log($"{gameObject.name} overlapped with another object running the SAME script: {other.gameObject.name}");
         }
@@ -58,6 +66,10 @@ public class TunnelCollision : MonoBehaviour
         {
             return;
         }
+        if(other.CompareTag("Untagged"))
+        {
+            return;
+        }
         if(other.CompareTag("Animal"))
         {
             return;
@@ -78,6 +90,10 @@ public class TunnelCollision : MonoBehaviour
             return;
         }
         if(other.CompareTag("Room"))
+        {
+            return;
+        }
+        if(other.CompareTag("Untagged"))
         {
             return;
         }

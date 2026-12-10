@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System.Collections;
 using System.Collections.Generic;
-public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler, IPointerClickHandler, IPointerDownHandler, IPointerUpHandler
+public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler, IPointerClickHandler, IPointerDownHandler
 {
 
     public bool canClick = false;
@@ -15,9 +15,6 @@ public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
     float duration = 0.3f;
     private Color originalColor;
     private int selectedIndex;
-    private float elapsedTime = 0f;
-    private float holdTime = .3f;
-    private bool isHolding = false;
     private Vector3 grabOffset;
 
 
@@ -31,26 +28,12 @@ public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
         
 
     }
-    void Update()
-    {
-        if(isHolding == true)
-        {
-            elapsedTime += Time.deltaTime;
-        }
-
-        if(elapsedTime >= holdTime && moving == false)
-        {
-            GameManager.Instance.roomPieceButtons.SetActive(true);
-            GameManager.Instance.roomPieceButtons.transform.position = transform.position;
-        }
-    }
 
     // Update is called once per frame
     public void OnBeginDrag(PointerEventData eventData)
     {
         
         GameManager.Instance.pieceButtons.SetActive(false); 
-        GameManager.Instance.roomPieceButtons.SetActive(false);
         moving = true;
         parentTransform = transform.parent;
         image.raycastTarget = false;
@@ -104,35 +87,15 @@ public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
     {
         GameManager.Instance.instantiateParent = rectTransform.parent;
         GameManager.Instance.pieceButtons.SetActive(false);
-        GameManager.Instance.roomPieceButtons.SetActive(false);
-        isHolding = true;
-        
 
   
     }
-    public void OnPointerUp(PointerEventData eventData)
-    {
-
-        isHolding = false;
-        
-
-        if(elapsedTime <= holdTime && !moving)
-        {
-            TriggerRotation();
-            elapsedTime = 0;
-        }
-        else
-        {
-
-            elapsedTime = 0;
-            
-            
-        }
-    }
+ 
     public void OnPointerClick(PointerEventData eventData)
     {
         
         GameManager.Instance.pieceButtons.SetActive(false);
+        
         
         
         if (eventData.button == PointerEventData.InputButton.Right)
@@ -192,9 +155,9 @@ public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
                 
             }
             
-            GameManager.Instance.CheckForCompletion();
-            GameManager.Instance.CheckPipes();
+
         }
+        TriggerRotation();
 
         
     }
@@ -207,6 +170,7 @@ public class BurrowMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
             StartCoroutine(RotateRoutine(-90f));
             GameManager.Instance.audioController.PlayAudio(3);
             GameManager.Instance.CleanList(GameManager.Instance.allColliders);
+            GameManager.Instance.CheckForCompletion();
             
         }
     }

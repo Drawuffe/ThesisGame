@@ -10,8 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 96ab9fc4af882f34cb0a8773bc224647, type: 3}
-  m_Name: Garden
+  m_Name: Garden(Three)
   m_EditorClassIdentifier: Assembly-CSharp::Blueprints
-  image: {fileID: 329915334, guid: 3e2b0acfe8f514657832d116736aa56b, type: 3}
-  itemName: Garden
+  image: {fileID: -845336060, guid: 1281a9566b7d941b28a1ac3bd9acb157, type: 3}
+  itemName: Three
+  itemNameAnimals: Garden
   roomCheck: 1
+  targetTag: Room
